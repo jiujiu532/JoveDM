@@ -1,0 +1,12 @@
+[package]
+name = "proxy"
+version.workspace = true
+edition.workspace = true
+description = "樱港共享代理引擎"
+
+[dependencies]
+jcore = { path = "../core" }
+rsa.workspace = true
+serde_json.workspace = true
+tiny_http.workspace = true
+ureq.workspace = true

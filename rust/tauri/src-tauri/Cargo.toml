@@ -1,0 +1,25 @@
+[package]
+name = "jovedm"
+version = "1.0.0"
+edition = "2021"
+description = "JoveDM GUI（Tauri + HTML/CSS 前端）"
+
+[[bin]]
+name = "JoveDM"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jcore = { path = "../../crates/core" }
+proxy = { path = "../../crates/proxy" }
+tiny_http = "0.12"
+
+[profile.release]
+opt-level = 2
+lto = true
+strip = true

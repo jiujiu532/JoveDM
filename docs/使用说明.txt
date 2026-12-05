@@ -1,0 +1,20 @@
+JoveDM 1.0.0
+============
+
+本目录即可直接使用，不要拆开这两个文件：
+
+  JoveDM.exe
+  embedded_rsa.pem
+
+用法
+----
+1. 双击 JoveDM.exe
+2. 点「复制」，把本机代理地址填进动漫共和国客户端
+3. 重启客户端
+
+说明
+----
+- 监听端口 7899
+- 只改写 /pc/users/info 的 VIP 判定，其他流量原样转发
+- 日志文件 vip_proxy_log.jsonl 会写在本目录
+- 需要系统已安装 Microsoft Edge WebView2（Windows 11 一般自带）

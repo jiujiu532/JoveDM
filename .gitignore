@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.pyc
+
+# JoveDM 便携发布 dist/（exe/私钥不入库，说明文件入库）
+dist/*.exe
+dist/*.pem
+dist/*.jsonl
+
+# RSA 私钥与真实抓包/解密产物（含密钥或真实数据，不入库；本地保留）
+rust/assets/*.pem
+reverse/ghidra_out/embedded_rsa.pem
+reverse/ghidra_out/api_capture.jsonl
+reverse/ghidra_out/iv_analysis.txt
+reverse/ghidra_out/decrypt_rec56_full.txt
+reverse/ghidra_out/parse_rec56.lua
+
+# golden 测试样本（含真实加密响应，本地生成：python rust/tests/golden_gen.py）
+rust/tests/golden/*.json
+
+# 逆向大文件存档（内存转储/快照/反汇编，留在旧目录 D:\Python\动漫共和国）
+reverse/*.dmp
+reverse/aotopsy/
+reverse/aotopsy.zip
+reverse/aotopsy_dmghg/
+reverse/eb_full_disasm.txt
+reverse/ghidra_projects/
+reverse/newver/
+reverse/vip_proxy_test/
+
+# Ghidra 工程文件
+*.gpr
+*.rep
+
+# AI 会话本地状态
+.claude/settings.local.json
+日志
+
+# 各 AI 工具的本地配置/索引（Trellis、CodeGraph 等，仅本地使用不入库）
+.agents/
+.claude/
+.codegraph/
+.codex/
+.cursor/
+.opencode/
+.trellis/
+
+# 逆向目标二进制本体（含密钥材料，不入库；本地保留）
+reverse/eb.dll
+reference/proxy/vip_rewrite_log.jsonl
+rust/tests/golden/*_log.jsonl
+rust/tauri/node_modules/
+
+# AI 助手项目指南（内部工作流说明，不公开）
+AGENTS.md
+CLAUDE.md
+
+# 逆向工作区（分析现场存档，仅本地保留）
+reverse/
+
+# 便携包产物（exe 走 GitHub Release）
+dist/
+rust/tests/golden/*_log.jsonl
+.git-workflow.md

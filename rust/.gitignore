@@ -1,0 +1,6 @@
+target/
+tests/golden/_gen.log
+tests/golden/_proxy_mod.py
+__pycache__/
+sakura-tauri/node_modules/
+sakura-tauri/src-tauri/gen/
