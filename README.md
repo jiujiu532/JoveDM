@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="JoveDM" src="rust/tauri/src-tauri/icons/256x256.png" width="128" />
+  <img alt="JoveDM" src="rust/assets/icon.png" width="128" />
 </p>
 
 <p align="center">
@@ -11,8 +11,9 @@
 </p>
 
 <p align="center">
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-2021-DEA584?logo=rust&logoColor=white" />
-  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.0-149675" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-DEA584?logo=rust&logoColor=white" />
+  <a href="https://github.com/DEEIX-AI/cpui"><img alt="CPUI" src="https://img.shields.io/badge/UI-CPUI-149675" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" />
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green.svg" /></a>
 </p>
@@ -46,13 +47,20 @@ JoveDM 是一个本地 MITM 代理：拦下「动漫共和国」客户端与服�
 2. 点「复制」，把本机代理地址填进动漫共和国客户端
 3. 重启客户端
 
-监听端口 7899，只改写 `/pc/users/info` 的 VIP 判定，其余流量原样转发。需要 Windows 10/11 + Microsoft Edge WebView2（Win11 一般自带）。
+监听端口 `7899`，只改写 `/pc/users/info` 的 VIP 判定，其余流量原样转发。
+
+## 特性（v1.1.0）
+
+- **纯原生单文件（~4.8 MB）**：基于 Rust 2024 与 [CPUI](https://github.com/DEEIX-AI/cpui) CPU 光栅化渲染，彻底移除 Tauri / WebView2 依赖，支持 Windows 10/11 开箱即用。
+- **紧凑一体化桌面界面**：`360×514` 小工具比例，浅色 / 深色双主题（支持跟随系统），顶部居中轻量化短胶囊通知。
+- **本机 / 局域网切换与实时流量**：支持一键复制本机或局域网代理地址，内置虚拟滚动实时流量面板（支持打开日志文件、一键复制与清空），后台通过 Waker 零轮询唤醒、空闲 0 重绘。
+- **稳健代理内核**：连接池复用与有界并发 worker 池，兼顾低延迟与资源占用。
 
 ## 项目结构
 
 | 目录 | 内容 |
 |---|---|
-| `rust/` | 交付物源码（Rust）：`crates/core`（信封解密+补丁）、`crates/proxy`（共享引擎）、`tauri/`（JoveDM GUI，Tauri 2） |
+| `rust/` | 交付物源码（Rust 2024）：`crates/core`（信封解密+补丁）、`crates/proxy`（连接池复用与有界并发代理引擎）、`crates/gui`（JoveDM 原生 GUI，CPUI） |
 | `reference/` | Python 参照实现：`proxy/` 补丁权威参考、`tests/` 离线回路测试、`tools/` 日志分析 |
 | `docs/` | 逆向结论与使用说明文档 |
 
@@ -64,7 +72,7 @@ cargo build --release -p jovedm
 # 产物: rust/target/release/JoveDM.exe（运行需配 embedded_rsa.pem）
 ```
 
-需要 Windows 10/11 与 WebView2 运行时。
+需要 Rust 1.89+ 工具链（Windows 10/11），无需 Node.js 或 WebView2 运行时。
 
 ## 离线测试
 

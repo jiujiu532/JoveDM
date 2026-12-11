@@ -2,11 +2,16 @@
 name = "proxy"
 version.workspace = true
 edition.workspace = true
-description = "樱港共享代理引擎"
+rust-version.workspace = true
+license.workspace = true
+description = "JoveDM 桌面代理引擎：连接池复用、有界并发与零轮询事件推送"
 
 [dependencies]
-jcore = { path = "../core" }
+jcore.workspace = true
 rsa.workspace = true
 serde_json.workspace = true
 tiny_http.workspace = true
 ureq.workspace = true
+
+[lints]
+workspace = true

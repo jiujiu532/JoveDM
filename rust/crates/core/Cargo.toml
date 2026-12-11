@@ -2,11 +2,18 @@
 name = "jcore"
 version.workspace = true
 edition.workspace = true
-description = "樱港核心：信封解析与 vips 外科手术补丁"
+rust-version.workspace = true
+license.workspace = true
+description = "JoveDM 核心：信封解析与 vips 外科手术补丁"
 
 [dependencies]
 base64.workspace = true
 rsa.workspace = true
 aes.workspace = true
 cbc.workspace = true
-serde_json = "1"
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

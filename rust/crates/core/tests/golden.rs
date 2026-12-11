@@ -42,7 +42,6 @@ fn golden_cases_byte_identical() {
 #[test]
 fn c0_first_block_unchanged() {
     // AC3: 补丁后 part2 首块（16B 密文）与原比特级一致
-    let key = load_private_key(&pem()).unwrap();
     let dir = repo_root().join("rust/tests/golden");
     for entry in std::fs::read_dir(&dir).unwrap() {
         let p = entry.unwrap().path();

@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="JoveDM" src="rust/tauri/src-tauri/icons/256x256.png" width="128" />
+  <img alt="JoveDM" src="rust/assets/icon.png" width="128" />
 </p>
 
 <p align="center">
@@ -11,8 +11,9 @@
 </p>
 
 <p align="center">
-  <img alt="Rust" src="https://img.shields.io/badge/Rust-2021-DEA584?logo=rust&logoColor=white" />
-  <img alt="Tauri" src="https://img.shields.io/badge/Tauri-2-24C8D8?logo=tauri&logoColor=white" />
+  <img alt="Release" src="https://img.shields.io/badge/Release-v1.1.0-149675" />
+  <img alt="Rust" src="https://img.shields.io/badge/Rust-2024-DEA584?logo=rust&logoColor=white" />
+  <a href="https://github.com/DEEIX-AI/cpui"><img alt="CPUI" src="https://img.shields.io/badge/UI-CPUI-149675" /></a>
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white" />
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-green.svg" /></a>
 </p>
@@ -46,13 +47,20 @@ Download `JoveDM.exe` and `embedded_rsa.pem` from [Releases](https://github.com/
 2. Click "Copy" and set the local proxy address in the Anime Republic client
 3. Restart the client
 
-Listens on port 7899; only the VIP verdict in `/pc/users/info` is rewritten, everything else passes through. Requires Windows 10/11 + Microsoft Edge WebView2 (preinstalled on Win11).
+Listens on port `7899`; only the VIP verdict in `/pc/users/info` is rewritten, everything else passes through.
+
+## Highlights (v1.1.0)
+
+- **Pure native single binary (~4.8 MB)**: Built with Rust 2024 and [CPUI](https://github.com/DEEIX-AI/cpui) CPU rendering, completely replacing Tauri / WebView2 for instant startup on Windows 10/11.
+- **Compact unified utility UI**: `360×514` desktop utility layout with Light/Dark themes (follows system appearance) and non-intrusive top-center pill notifications.
+- **Local / LAN toggle & live traffic log**: One-click proxy address copy, virtualized live traffic panel (open log file, copy all, clear), zero-polling Waker wakeups, and 0 idle redraws.
+- **Resilient proxy engine**: Upstream connection pooling and bounded concurrent workers for low latency and predictable resource usage.
 
 ## Project layout
 
 | Directory | Contents |
 |---|---|
-| `rust/` | Deliverable source (Rust): `crates/core` (envelope decryption + patch), `crates/proxy` (shared engine), `tauri/` (JoveDM GUI, Tauri 2) |
+| `rust/` | Deliverable source (Rust 2024): `crates/core` (envelope decryption + patch), `crates/proxy` (pooled & bounded proxy engine), `crates/gui` (JoveDM native GUI, CPUI) |
 | `reference/` | Python reference implementation: `proxy/` authoritative patch reference, `tests/` offline round-trip tests, `tools/` log analysis |
 | `docs/` | Reverse-engineering conclusions and user guide |
 
@@ -64,7 +72,7 @@ cargo build --release -p jovedm
 # Output: rust/target/release/JoveDM.exe (needs embedded_rsa.pem beside it at runtime)
 ```
 
-Requires Windows 10/11 and the WebView2 runtime.
+Requires Rust 1.89+ (Windows 10/11); no Node.js or WebView2 runtime needed.
 
 ## Offline tests
 

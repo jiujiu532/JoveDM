@@ -1,28 +1,67 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
     "crates/core",
     "crates/proxy",
-    "tauri/src-tauri",
+    "crates/gui",
 ]
 
 [workspace.package]
-version = "1.0.0"
-edition = "2021"
+version = "1.1.0"
+edition = "2024"
+rust-version = "1.89"
 license = "MIT"
 
 [workspace.dependencies]
+jcore = { path = "crates/core" }
+proxy = { path = "crates/proxy" }
+
 base64 = "0.22"
 rsa = { version = "0.9", features = ["sha2"] }
 aes = "0.8"
 cbc = { version = "0.1", features = ["alloc", "block-padding"] }
-serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tiny_http = "0.12"
 ureq = "2"
-log = "0.4"
+cpui = "0.2.1"
 
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+todo = "warn"
+
+# 调试信息只留行号，依赖不开调试信息但开优化：
+# 增量编译更快、target 更小，且 CPUI 光栅化在 dev 构建下同样流畅。
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# 借鉴 Winc 的分层 Release 优化：
+# 整体按速度 2 + fat LTO + 单代码单元 + abort 裁剪体积，
+# 第三方依赖默认按体积优化（"s"），渲染与密码学热路径保持速度优化（2）。
 [profile.release]
 opt-level = 2
-lto = true
+lto = "fat"
+codegen-units = 1
 strip = true
+panic = "abort"
+
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.release.package.cpui-render]
+opt-level = 2
+
+[profile.release.package.rsa]
+opt-level = 2
+
+[profile.release.package.aes]
+opt-level = 2
+
+[profile.release.package.cbc]
+opt-level = 2

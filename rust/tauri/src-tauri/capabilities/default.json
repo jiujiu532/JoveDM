@@ -1,9 +1,0 @@
-{
-  "identifier": "default",
-  "description": "JoveDM 主窗口",
-  "windows": ["main"],
-  "permissions": [
-    "core:default",
-    "core:event:default"
-  ]
-}
